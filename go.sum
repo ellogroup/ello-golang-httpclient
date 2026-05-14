@@ -1,0 +1,4 @@
+github.com/ellogroup/ello-golang-clock v1.0.1 h1:vPAzLttosNlXxQtx6MzDkN29YqV820GzIIr2C7yQ1+w=
+github.com/ellogroup/ello-golang-clock v1.0.1/go.mod h1:38I9pfqD0a0CZVBzHClslDKyivDCK743AlfUaVebIM0=
+github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
