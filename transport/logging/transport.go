@@ -51,6 +51,7 @@ type roundTripLogger struct {
 	inner          http.RoundTripper
 	logger         *slog.Logger
 	clock          clock.Clock
+	uuid           func() string
 	logLevel       slog.Level
 	startedMsg     string
 	completedMsg   string
@@ -66,6 +67,7 @@ func NewRoundTripLogger(inner http.RoundTripper, logger *slog.Logger, opts ...Op
 		inner:        inner,
 		logger:       logger,
 		clock:        clock.NewSystem(),
+		uuid:         uuid.NewString,
 		logLevel:     slog.LevelInfo,
 		startedMsg:   "External HTTP request started",
 		completedMsg: "External HTTP request completed",
@@ -103,7 +105,7 @@ func (r *roundTripLogger) RoundTrip(req *http.Request) (*http.Response, error) {
 		return r.inner.RoundTrip(req)
 	}
 
-	id := uuid.NewString()
+	id := r.uuid()
 	start := r.clock.Now()
 
 	requestAttrs := slog.Group(
